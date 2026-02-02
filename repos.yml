@@ -1,0 +1,7 @@
+max_threads: 4
+target_dir: ../cloned_repos11
+repos:
+  - url: https://github.com/debjava/ddlabs-snykomycin.git
+    branch: master
+  - url: https://github.com/debjava/ddlabs-redacter.git
+    branch: master
