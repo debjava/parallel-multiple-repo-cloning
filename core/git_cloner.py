@@ -2,10 +2,11 @@ import os
 import yaml
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import git
-
+import time
 
 def clone_all_repos():
     # config = load_config("../repos.yml")
+    start_time = time.time()
     config = load_config("repos.yml")
     base_dir = config.get("target_dir", "repos")
     repos = config.get("repos", [])
@@ -25,6 +26,10 @@ def clone_all_repos():
             print(future.result())
 
     print(f"\nAll mentioned repository/repositories have been cloned in the location: {os.path.abspath(base_dir)}")
+    end_time = time.time()
+    elapsed_time = end_time - start_time
+    minutes, seconds = divmod(round(elapsed_time), 60)
+    print(f"Total Time Taken to clone: {int(minutes)} minutes, {seconds} seconds")
 
 def clone_repo(repo_cfg, base_dir):
     repo_url = repo_cfg["url"]
